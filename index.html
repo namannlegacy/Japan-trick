@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Japanese Secret | @namannlegacy</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --accent: #bc13fe;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* --- LANDING PAGE STYLES --- */
+        #landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #0a0a0c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .japanese-symbol {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px var(--accent));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .landing-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .landing-subtitle {
+            font-size: 1rem;
+            opacity: 0.6;
+            max-width: 300px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .reveal-btn {
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .reveal-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+        }
+
+        /* --- MAIN INTERFACE (HIDDEN INITIALLY) --- */
+        #main-interface {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            visibility: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        p { font-size: 0.9rem; opacity: 0.8; }
+        .input-group { margin: 2rem 0; }
+        input {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            width: 80%;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        #result { margin-top: 2rem; display: none; animation: fadeIn 1s forwards; }
+        .follow-card { margin-top: 1.5rem; padding: 1rem; background: rgba(188, 19, 254, 0.1); border-radius: 15px; border: 1px dashed var(--accent); }
+        a { color: var(--accent); text-decoration: none; font-weight: bold; }
+
+        /* --- FEEDBACK SECTION --- */
+        .feedback-section { width: 90%; max-width: 400px; margin-top: 1.5rem; }
+        .feedback-header { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; font-weight: bold; }
+        .feedback-header::before { content: ''; width: 6px; height: 6px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 8px #00ff00; }
+        .comment-scroll { background: rgba(255, 255, 255, 0.03); border-radius: 15px; padding: 12px; height: 90px; overflow: hidden; position: relative; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .comment-wrapper { animation: scrollUp 10s linear infinite; }
+        .single-comment { font-size: 0.8rem; margin-bottom: 10px; line-height: 1.4; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 5px; }
+        .single-comment b { color: var(--gold); }
+        @keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="landing-page">
+        <div class="japanese-symbol">秘密</div>
+        <div class="landing-title">The Forbidden Trick</div>
+        <div class="landing-subtitle">This Japanese psychology technique was kept secret for centuries. Reveal your marriage destiny now.</div>
+        <button class="reveal-btn" onclick="enterSite()">Click Here To Reveal</button>
+    </div>
+
+    <div id="main-interface">
+        <div class="bg-glow"></div>
+        
+        <div class="container">
+            <h1>Psychology X Destiny</h1>
+            <p>Japanese technique to find your marriage type using your name's first letter.</p>
+
+            <div class="input-group">
+                <input type="text" id="initial" placeholder="Type First Letter" maxlength="1">
+            </div>
+
+            <button class="btn" onclick="revealDestiny()">Reveal My Future</button>
+
+            <div id="result">
+                <h2 id="fateText" style="color: var(--gold);"></h2>
+                <p id="descriptionText"></p>
+                
+                <div class="follow-card">
+                    <p>Wait! To unlock the "Exact Date" prediction, you must follow the legacy:</p>
+                    <a href="https://www.instagram.com/namannlegacy" target="_blank">FOLLOW @NAMANNLEGACY</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback-section">
+            <div class="feedback-header">Live Predictions (12.4k users online)</div>
+            <div class="comment-scroll">
+                <div class="comment-wrapper">
+                    <div class="single-comment"><b>@isha_vibe:</b> It said Arrange Marriage for 'I' and my parents just showed me a photo! 🤯</div>
+                    <div class="single-comment"><b>@aman.legacy:</b> Love Marriage for 'A'... already in a relationship so it's 100% correct!</div>
+                    <div class="single-comment"><b>@sneha_88:</b> This Japanese trick is actually working for everyone in my college.</div>
+                    <div class="single-comment"><b>@rahul_dx:</b> Scary accurate. @namannlegacy is sharing secrets no one knows.</div>
+                    <div class="single-comment"><b>@isha_vibe:</b> It said Arrange Marriage for 'I' and my parents just showed me a photo! 🤯</div>
+                    <div class="single-comment"><b>@aman.legacy:</b> Love Marriage for 'A'... already in a relationship so it's 100% correct!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterSite() {
+            const lp = document.getElementById('landing-page');
+            const main = document.getElementById('main-interface');
+            
+            lp.style.opacity = '0';
+            setTimeout(() => {
+                lp.style.visibility = 'hidden';
+                main.style.visibility = 'visible';
+                main.style.opacity = '1';
+                main.style.transform = 'translateY(0)';
+            }, 800);
+        }
+
+        function revealDestiny() {
+            const letter = document.getElementById('initial').value.toUpperCase();
+            const resultDiv = document.getElementById('result');
+            const fate = document.getElementById('fateText');
+            const desc = document.getElementById('descriptionText');
+
+            if(!letter) return alert("Please enter a letter!");
+
+            const group1 = ['A', 'D', 'M', 'S', 'V', 'R'];
+            const group2 = ['B', 'G', 'K', 'L', 'P', 'T'];
+
+            if(group1.includes(letter)) {
+                fate.innerText = "❤️ PURE LOVE MARRIAGE";
+                desc.innerText = "According to psychology, your personality attracts deep emotional bonds. Your marriage will be your choice.";
+            } else if(group2.includes(letter)) {
+                fate.innerText = "🤝 ROYAL ARRANGE MARRIAGE";
+                desc.innerText = "Your stars indicate a powerful union chosen by family that will bring immense wealth and stability.";
+            } else {
+                fate.innerText = "✨ DESTINED ENCOUNTER";
+                desc.innerText = "Your path is unique. You will meet your partner in a most unexpected way, merging love and family traditions.";
+            }
+
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
